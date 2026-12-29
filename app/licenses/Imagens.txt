@@ -1,0 +1,4 @@
+As seis imagens PNG em images/ são Noto Emoji, © Google LLC / Noto Emoji Project Authors.
+Distribuídas sem alteração sob Apache 2.0. Consulte Apache-2.0.txt.
+https://github.com/googlefonts/noto-emoji
+https://fonts.gstatic.com/s/e/notoemoji/latest/{codigo}/512.png
