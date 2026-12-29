@@ -8,8 +8,6 @@ import threading
 import time
 from typing import Callable
 
-import pulsectl
-
 
 def discord_pid(stream, direction: str) -> int | None:
     # O desktop oficial identifica as chamadas como WEBRTC VoiceEngine. O som
@@ -90,6 +88,7 @@ class Detector:
 
 def _changed(_):
     # Consultas à lista de fluxos devem ocorrer fora do callback do Pulse.
+    import pulsectl
     raise pulsectl.PulseLoopStop
 
 
@@ -101,6 +100,7 @@ class AudioWatch(threading.Thread):
         self.stop_requested = threading.Event()
 
     def run(self):
+        import pulsectl
         stop = self.stop_requested
         path = Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")) / "pulse/native"
         while not stop.is_set():

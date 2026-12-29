@@ -2,9 +2,9 @@
 
 > **Projeto feito 100% em vibe coding (vibecode).** Todo o código próprio do Em call foi criado com o Codex, a partir de instruções em linguagem natural, testes e ajustes. As bibliotecas e imagens de terceiros estão nos [créditos](#créditos).
 
-**Mostre que você está em uma chamada no Discord sem enviar um convite.** O Em call é um aplicativo para Linux que coloca uma atividade no seu perfil quando detecta uma chamada e a remove quando você sai. Seus amigos podem ver o aviso mesmo fora do servidor, conforme as configurações de privacidade do Discord.
+**Mostre que você está em uma chamada no Discord sem enviar um convite.** O Em call é um aplicativo para **Windows e Linux** que coloca uma atividade no seu perfil quando detecta uma chamada e a remove quando você sai. Seus amigos podem ver o aviso mesmo fora do servidor, conforme as configurações de privacidade do Discord.
 
-[Baixar o Em call para Linux](https://github.com/SonicG21/em-call/releases/latest/download/Em-call.pyz) · [Dependências](#o-que-instalar) · [Instalação](#como-instalar-o-em-call) · [Como usar](#como-usar)
+**[Baixar para Windows x64](https://github.com/SonicG21/em-call/releases/latest/download/Em-call-Windows-x64.exe)** · **[Baixar para Linux](https://github.com/SonicG21/em-call/releases/latest/download/Em-call.pyz)** · [Guia de instalação](#o-que-instalar) · [Como usar](#como-usar)
 
 <p align="center">
   <img src="docs/painel.png" width="42%" alt="Painel com contador de chamada e botão para ocultar a chamada atual">
@@ -21,7 +21,34 @@
 
 ## O que instalar
 
-O Em call roda em **Linux** com o [Discord oficial para desktop](https://discord.com/download). Você precisa estar em uma sessão gráfica com uma bandeja de aplicativos e com PulseAudio ou PipeWire com suporte a PulseAudio. O app foi testado no CachyOS com KDE Plasma, PipeWire e Python 3.14.
+Para os dois sistemas, instale e abra o [Discord oficial para desktop](https://discord.com/download). O Em call não precisa de bot, token da conta ou acesso ao servidor. A versão de navegador e o celular não são compatíveis.
+
+| Sistema | Arquivo | Requisitos |
+| --- | --- | --- |
+| [Windows 10 ou 11 x64](#windows) | `Em-call-Windows-x64.exe` | Discord de desktop com acesso ao microfone. O executável já inclui o Python e as bibliotecas. |
+| [Linux](#linux) | `Em-call.pyz` | Python 3.12 ou mais recente, GTK 3, bandeja de aplicativos e áudio compatível com PulseAudio. Veja os pacotes abaixo. |
+
+## Windows
+
+1. [Baixe o Em-call-Windows-x64.exe](https://github.com/SonicG21/em-call/releases/latest/download/Em-call-Windows-x64.exe). Salve em uma pasta onde pretende mantê-lo.
+2. Abra o arquivo com dois cliques usando sua conta normal. O arquivo é portátil e não tem assinatura digital. O Windows pode exibir um aviso de editor desconhecido.
+3. Clique em **Personalizar atividade** e salve suas escolhas. Para abrir o app automaticamente ao entrar na sua conta, ative **Iniciar com o Windows**. A opção vem desligada e cria um atalho na pasta de inicialização do usuário.
+4. Feche a janela para deixar o app na bandeja. Clique no ícone de fone ao lado do relógio ou abra o executável outra vez para voltar ao painel.
+
+<details>
+<summary>Ver o editor de fotos no Windows</summary>
+
+![Aba Foto com a prévia de uma lua e um coração no Em call para Windows, em teste no Wine](docs/personalizar-windows.png)
+
+</details>
+
+**Atualizar ou remover.** Para atualizar, clique em **Sair** e substitua o arquivo na mesma pasta. Se for mover o programa, desative a inicialização e ative de novo no novo local. Para remover, desative **Iniciar com o Windows**, clique em **Sair** e apague o executável. Se quiser apagar as preferências, remova também `%LOCALAPPDATA%\EmCall\opcoes.json`.
+
+**Limite da detecção.** O Em call identifica quando o Discord está usando o microfone. Se o cliente liberar o microfone ao silenciar ou ensurdecer, o aviso pode desaparecer antes de a chamada terminar. O teste de voz do próprio Discord pode ativar o aviso. A primeira versão de Windows foi testada no Wine, com o Discord simulado. Ainda falta confirmar uma chamada real no Windows.
+
+## Linux
+
+Use uma sessão gráfica com bandeja de aplicativos e PulseAudio ou PipeWire com suporte a PulseAudio. O app foi testado no CachyOS com KDE Plasma, PipeWire e Python 3.14.
 
 | Dependência | Para que serve |
 | --- | --- |
@@ -32,7 +59,7 @@ O Em call roda em **Linux** com o [Discord oficial para desktop](https://discord
 | Pillow | Mostrar a prévia de fotos por link |
 | Certificados do sistema | Verificar conexões HTTPS das prévias |
 
-As bibliotecas Python `customrp-core` e `pulsectl` já vêm no pacote. Não é preciso instalar nada pelo `pip`, cadastrar um bot nem informar o token da conta.
+As bibliotecas Python `customrp-core` e `pulsectl` já vêm no pacote. Para usar o pacote, você não precisa instalar nada pelo `pip`.
 
 ### Arch Linux e CachyOS
 
@@ -59,9 +86,9 @@ sudo apt install python3 python3-gi python3-pil gir1.2-glib-2.0 gir1.2-gtk-3.0 g
 
 Instale também o cliente de desktop pelo [site do Discord](https://discord.com/download). Se você usa GNOME, verifique se o ambiente exibe ícones AppIndicator.
 
-## Como instalar o Em call
+### Como instalar o Em call
 
-### Pelo arquivo pronto
+**Pelo arquivo pronto para Linux**
 
 1. Baixe o [arquivo Em-call.pyz da versão mais recente](https://github.com/SonicG21/em-call/releases/latest/download/Em-call.pyz).
 2. Abra o terminal na pasta onde o arquivo foi salvo. Se você baixou o arquivo em Downloads, use `cd ~/Downloads`.
@@ -73,7 +100,7 @@ python3 -I Em-call.pyz --install --autostart
 
 Abra **Em call** pelo menu de aplicativos. A opção `--autostart` inicia o app nas próximas sessões. Para começar só quando quiser, omita essa opção ou desative **Iniciar com o sistema** no painel.
 
-### Pelo código-fonte
+**Pelo código-fonte no Linux**
 
 Escolha **Code → Download ZIP**, extraia o arquivo e abra um terminal na pasta que contém `build.py`. Esses comandos geram o mesmo programa e o instalam para o usuário atual.
 
@@ -100,18 +127,18 @@ A instalação fica em `~/.local/share/em-call`. Para atualizar, saia do program
 | Parar a detecção | Clique em **Pausar aviso**. A pausa continua até você clicar em **Retomar aviso**. |
 | Tirar o tempo do perfil | Desative **Mostrar duração**. |
 | Deixar o app em segundo plano | Feche a janela. Para voltar, use o ícone de fone na bandeja ou o menu de aplicativos. |
-| Encerrar ou remover | Use **Sair** para encerrar. Para remover o app e as preferências locais, abra **Como funciona → Desinstalar Em call** e confirme. |
+| Encerrar ou remover | Use **Sair** para encerrar. No Windows, siga as [instruções de remoção](#windows). No Linux, abra **Como funciona → Desinstalar Em call** e confirme. |
 
 ## Se o aviso não aparecer
 
-- **O painel fica em “Aguardando chamada”** — abra o cliente oficial de desktop e confira se o som funciona. Se tiver o utilitário `pactl` instalado, rode `pactl info` para verificar a conexão com o servidor de áudio.
+- **O painel fica em “Aguardando chamada”** — abra o cliente oficial de desktop e confira se o som funciona. No Windows, confira se o Discord tem permissão para usar o microfone e se o dispositivo de entrada está ativo. No Linux, se tiver o utilitário `pactl`, rode `pactl info` para verificar a conexão com o servidor de áudio.
 - **O painel mostra “Chamada oculta”** — clique em **Mostrar esta call** ou ligue a exibição automática.
 - **O aviso aparece no painel, mas os amigos não veem** — confira a [privacidade da atividade](https://support.discord.com/hc/pt-br/articles/7931156448919) e se você está visível no Discord.
 - **A foto não carrega** — confira se o link abre a imagem sozinha, sem login ou redirecionamento. Para testar a prévia, use PNG, JPG, GIF ou WebP de até 5 MB.
 
 ## Privacidade e limites
 
-O aplicativo usa os metadados de voz do sistema de som. Ele não grava áudio, não lê mensagens e não pede senha ou token da conta. A conexão com o Discord usa o [Rich Presence local](https://docs.discord.com/developers/discord-social-sdk/development-guides/setting-rich-presence) do mesmo processo de voz. A atividade não oferece botão de entrada nem altera as permissões de canais.
+O aplicativo usa os metadados de voz do sistema de som. Ele não grava áudio, não lê mensagens e não pede senha ou token da conta. A conexão com o Discord usa o [Rich Presence local](https://docs.discord.com/developers/discord-social-sdk/development-guides/setting-rich-presence) do cliente de desktop identificado pelo sistema de áudio. A atividade não oferece botão de entrada nem altera as permissões de canais.
 
 - A detecção não distingue uma chamada privada de uma chamada em servidor. O aplicativo não coleta o nome do servidor ou dos participantes. O texto que você digitar será usado nas chamadas exibidas.
 - O contador parte da detecção. O teste de microfone também pode acionar o aviso. Chamadas no navegador ou celular não são detectadas. Trocas muito rápidas podem ser consideradas a mesma chamada.
@@ -120,7 +147,25 @@ O aplicativo usa os metadados de voz do sistema de som. Ele não grava áudio, n
 
 ## Desenvolvimento
 
-O código está em `app/`. O script `build.py` usa o módulo `zipapp` do Python para gerar o executável. Para executar os testes locais, use o comando abaixo. Os testes simulam o Discord sem alterar sua atividade.
+O modelo de atividade, as preferências e o envio ao Discord ficam em `app/`. O código de Windows fica em `windows/`. Os testes usam um Discord simulado e não alteram a atividade da sua conta.
+
+### Gerar o executável de Windows
+
+Só para quem quiser compilar. Use Python 3.13 x64 para Windows com Tcl/Tk. Na raiz do projeto, execute no PowerShell.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r windows\requirements.txt
+.\.venv\Scripts\python.exe windows\test_windows.py
+.\.venv\Scripts\python.exe windows\build_windows.py
+Start-Process -FilePath .\dist\Em-call-Windows-x64.exe -ArgumentList "--diagnostico" -Wait -PassThru
+```
+
+O resultado fica em `dist\Em-call-Windows-x64.exe`. O modo `--diagnostico` abre o painel e as três abas do editor e encerra sem publicar uma atividade. A inicialização automática está disponível ao executar o `.exe`.
+
+### Testar no Linux
+
+O script `build.py` usa o módulo `zipapp` do Python. Para verificar o código, instale as dependências da sua distribuição e rode os testes na raiz do projeto.
 
 ```bash
 PYTHONPATH=app python3 -B -m unittest discover -s . -p 'test_*.py' -v
@@ -136,6 +181,6 @@ PYTHONPATH=app python3 -B -m unittest discover -s . -p 'test_*.py' -v
 
 ### Créditos
 
-O pacote inclui [customrp-core 0.1.2](https://github.com/KeiraOMG0/customrp-core) e [pulsectl 24.12.0](https://github.com/mk-fg/python-pulse-control), sob licença MIT. O simulador em `test_support.py` adapta a importação do projeto customrp-core. As seis imagens são do [Noto Emoji](https://github.com/googlefonts/noto-emoji). Os avisos e as licenças de terceiros estão em [app/licenses](app/licenses/).
+As duas versões incluem [customrp-core 0.1.2](https://github.com/KeiraOMG0/customrp-core). O Linux também inclui [pulsectl 24.12.0](https://github.com/mk-fg/python-pulse-control). Ambos têm licença MIT. O executável de Windows é gerado com PyInstaller e inclui Python, Tcl/Tk e Pillow. O simulador em `test_support.py` adapta a importação do projeto customrp-core. As seis imagens são do [Noto Emoji](https://github.com/googlefonts/noto-emoji). Os avisos e as licenças de terceiros estão em [app/licenses](app/licenses/).
 
 Projeto independente, sem vínculo com o Discord.

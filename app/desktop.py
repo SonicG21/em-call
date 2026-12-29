@@ -16,7 +16,8 @@ DATA = Path(os.getenv("XDG_DATA_HOME") or Path.home()/".local/share")
 CONFIG = Path(os.getenv("XDG_CONFIG_HOME") or Path.home()/".config")
 APPDIR = DATA / "em-call"
 BUNDLE = APPDIR / "Em-call.pyz"
-PREFS = CONFIG / "em-call" / "opcoes.json"
+PREFS = ((Path(os.environ["LOCALAPPDATA"]) / "EmCall") if sys.platform == "win32"
+         else CONFIG / "em-call") / "opcoes.json"
 MENU = DATA / "applications" / f"{APP_ID}.desktop"
 AUTO = CONFIG / "autostart" / MENU.name
 ICONS = APPDIR / "icons"
@@ -42,7 +43,8 @@ def write(path: Path, data: bytes, mode=0o600):
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(data)
-            os.fchmod(f.fileno(), mode)
+            if hasattr(os, "fchmod"):
+                os.fchmod(f.fileno(), mode)
         os.replace(name, path)
     finally:
         Path(name).unlink(missing_ok=True)

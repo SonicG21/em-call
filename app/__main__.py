@@ -50,7 +50,7 @@ class Application(Gtk.Application):
         if args == ["--status"]:
             if self.engine:
                 state = self.engine.view
-                summary = dict(versao="2.0", editor_aberto=bool(self.edit_window and self.edit_window.get_visible()),
+                summary = dict(versao="2.1", editor_aberto=bool(self.edit_window and self.edit_window.get_visible()),
                                estado=state.title, modo=state.mode, timer=self.options.timer,
                                ativado=self.options.enabled, inicio_automatico=desktop.autostart(),
                                confirmado=state.verified, duracao=state.duration() if state.since else None,
