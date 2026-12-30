@@ -188,3 +188,9 @@ PYTHONPATH=app python3 -B -m unittest discover -s . -p 'test_*.py' -v
 As duas versões incluem [customrp-core 0.1.2](https://github.com/KeiraOMG0/customrp-core). O Linux também inclui [pulsectl 24.12.0](https://github.com/mk-fg/python-pulse-control). Ambos têm licença MIT. O executável de Windows é gerado com PyInstaller e inclui Python, Tcl/Tk e Pillow. O simulador em `test_support.py` adapta a importação do projeto customrp-core. As seis imagens são do [Noto Emoji](https://github.com/googlefonts/noto-emoji). Os avisos e as licenças de terceiros estão em [app/licenses](app/licenses/).
 
 Projeto independente, sem vínculo com o Discord.
+
+## Licença
+
+O código próprio do Em call está disponível sob a [licença MIT](LICENSE). Você pode usar, modificar e distribuir o código, inclusive em projetos comerciais, sem pedir autorização. Ao distribuir cópias ou partes substanciais do código, mantenha o aviso de direitos autorais e o texto da licença.
+
+As bibliotecas, as imagens e os trechos de terceiros mantêm suas [licenças e créditos originais](app/licenses/).

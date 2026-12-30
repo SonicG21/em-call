@@ -47,6 +47,7 @@ def include(source, dest):
 include(base / "windows/assets", "assets")
 include(base / "app/images", "images")
 include(base / "app/licenses", "licenses")
+include(base / "LICENSE", "licenses")
 prefix = Path(sys.base_prefix)
 for f, dest in (
     (prefix / "LICENSE.txt", "python"),
