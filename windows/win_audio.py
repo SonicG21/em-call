@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from ctypes import wintypes as W
 
 from customrp_core.ipc import connect_path, ipc_paths
+from voice import DISCORD_CLIENTS
 
 DWORD, PTR, HR = W.DWORD, C.c_void_p, C.c_long
 PP, PD = C.POINTER(PTR), C.POINTER(DWORD)
@@ -41,7 +42,7 @@ close = api(kernel, "CloseHandle", W.BOOL, W.HANDLE)
 query_path = api(kernel, "QueryFullProcessImageNameW", W.BOOL, W.HANDLE, DWORD, W.LPWSTR, PD)
 session = api(kernel, "ProcessIdToSessionId", W.BOOL, DWORD, PD)
 pipe_pid = api(kernel, "GetNamedPipeServerProcessId", W.BOOL, W.HANDLE, PD)
-CLIENTS = {"discord.exe", "discordcanary.exe", "discordptb.exe", "discorddevelopment.exe"}
+CLIENTS = {name + ".exe" for name in DISCORD_CLIENTS}
 
 
 def client_path(pid):
@@ -75,7 +76,7 @@ def discord_pipe(pid):
             stream = connect_path(path)
             server = DWORD()
             if pipe_pid(stream.handle, C.byref(server)) and client_path(server.value) == expected:
-                # O processo de áudio pode ser um filho do cliente Electron.
+                # A voz pode estar em um processo filho do mesmo executável.
                 return stream
         except OSError:
             pass

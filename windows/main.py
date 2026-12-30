@@ -237,7 +237,7 @@ class App:
             "O Em call observa o uso do microfone pelo Discord sem gravar som. O teste de microfone também pode ativar o aviso.\n\n"
             "Desative a exibição automática para escolher quais chamadas mostrar. Mantenha a atividade visível nas configurações do Discord.\n\n"
             "Fechar a janela mantém o app na bandeja. Para removê-lo, desative a inicialização, clique em Sair e apague o executável.\n\n"
-            "Versão 2.1 • Windows x64",
+            "Versão 2.1.1 • Windows x64",
             parent=self.root,
         )
 

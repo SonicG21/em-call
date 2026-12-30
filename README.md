@@ -23,6 +23,8 @@
 
 Para os dois sistemas, instale e abra o [Discord oficial para desktop](https://discord.com/download). O Em call não precisa de bot, token da conta ou acesso ao servidor. A versão de navegador e o celular não são compatíveis.
 
+**Usa o Discord Phoenix?** Atualize o Em call para a versão **2.1.1** ou mais recente. Não precisa voltar ao Discord clássico. A correção foi confirmada em uma chamada real no CachyOS com PipeWire. No Windows, o reconhecimento de `discord-phoenix.exe` foi testado no Wine com o cliente simulado.
+
 | Sistema | Arquivo | Requisitos |
 | --- | --- | --- |
 | [Windows 10 ou 11 x64](#windows) | `Em-call-Windows-x64.exe` | Discord de desktop com acesso ao microfone. O executável já inclui o Python e as bibliotecas. |
@@ -49,6 +51,8 @@ Para os dois sistemas, instale e abra o [Discord oficial para desktop](https://d
 ## Linux
 
 Use uma sessão gráfica com bandeja de aplicativos e PulseAudio ou PipeWire com suporte a PulseAudio. O app foi testado no CachyOS com KDE Plasma, PipeWire e Python 3.14.
+
+No Phoenix com PipeWire, mantenha o serviço de compatibilidade `pipewire-pulse` ativo. O Em call associa a captura de voz ao processo do Phoenix. Um som de notificação ou a reprodução de um vídeo, por si só, não ativa o aviso. Se o Discord liberar o microfone, o aviso pode desaparecer durante a chamada.
 
 | Dependência | Para que serve |
 | --- | --- |

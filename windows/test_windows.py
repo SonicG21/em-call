@@ -108,6 +108,23 @@ class WindowsTests(unittest.TestCase):
                 win_audio.discord_pipe(os.getpid())
             connect.assert_not_called()
 
+    def test_phoenix_process(self):
+        for name, allowed in [
+            ("Discord-Phoenix.exe", True),
+            ("discord-phoenix-helper.exe", False),
+            ("Discord.exe", True),
+            ("phoenix.exe", False),
+        ]:
+            path = "C:\\Apps\\" + name
+
+            def query(handle, flags, buf, size):
+                buf.value = path
+                return True
+
+            with self.subTest(name=name), patch.object(win_audio, "query_path", query):
+                result = win_audio.client_path(os.getpid())
+                self.assertEqual(result, path.lower() if allowed else None)
+
     def test_foreign_pipe(self):
         with (
             patch.object(win_audio, "ipc_paths", return_value=["test"]),

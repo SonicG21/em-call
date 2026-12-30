@@ -9,7 +9,7 @@ from engine import Engine
 from desktop import Options
 
 from test_support import FakeDiscord
-from voice import Call, Detector, voice_processes
+from voice import Call, Detector, read_desktop, voice_processes
 from rpc import Publisher, TITLE, NAME, payload
 
 
@@ -65,6 +65,68 @@ class VoiceDetection(unittest.TestCase):
                          {"type":2,"status_display_type":0,"name":NAME,"details":TITLE,
                           "timestamps":{"start":1750000000000}})
         self.assertNotIn("timestamps",payload(1750000000,False))
+
+
+class PhoenixVoice(unittest.TestCase):
+    def setUp(self):
+        # O PulseAudio expõe o cliente nativo por outro índice. A sessão de
+        # áudio não traz o PID e o identificador nativo não é o índice Pulse.
+        self.capture = SimpleNamespace(client=501, corked=False, mute=False, proplist={
+            "application.name": "Discord", "node.name": "discord-capture",
+            "media.name": "Discord capture", "media.category": "Capture",
+            "media.class": "Stream/Input/Audio", "client.id": "42",
+        })
+        self.playback = SimpleNamespace(client=502, corked=False, mute=False, proplist={
+            "application.name": "Discord", "node.name": "discord-playback",
+            "media.name": "Discord playback", "media.category": "Playback",
+            "media.class": "Stream/Output/Audio", "client.id": "43",
+        })
+        self.client = SimpleNamespace(index=501, proplist={
+            "application.name": "discord-phoenix", "application.process.binary": "discord-phoenix",
+            "application.process.id": "700", "pipewire.sec.pid": "700", "object.id": "42",
+        })
+        self.inputs = [self.capture]
+        self.clients = [self.client]
+        self.pulse = SimpleNamespace(
+            sink_input_list=lambda: [self.playback],
+            source_output_list=lambda: self.inputs,
+            client_list=lambda: self.clients,
+        )
+
+    def test_native_join_mute_leave(self):
+        self.assertEqual(read_desktop(self.pulse), {700})
+        self.capture.mute = True
+        self.assertEqual(read_desktop(self.pulse), {700})
+        self.capture.corked = True
+        self.assertEqual(read_desktop(self.pulse), set())
+        self.inputs.clear()
+        # Um som de saída que sobrevive ao fim da chamada não mantém o aviso.
+        del self.pulse.client_list
+        self.assertEqual(read_desktop(self.pulse), set())
+
+    def test_reject_unrelated_client_or_pid(self):
+        self.clients.clear()
+        self.assertEqual(read_desktop(self.pulse), set())
+        self.clients.append(self.client)
+        self.client.index = 42
+        self.assertEqual(read_desktop(self.pulse), set())
+        self.client.index = 501
+        self.client.proplist["pipewire.sec.pid"] = "701"
+        self.assertEqual(read_desktop(self.pulse), set())
+        self.client.proplist["pipewire.sec.pid"] = "700"
+        self.client.proplist["application.process.binary"] = "discord-phoenix-helper"
+        self.assertEqual(read_desktop(self.pulse), set())
+
+    def test_no_screen_or_unrelated_input(self):
+        self.capture.proplist["stream.capture.sink"] = "true"
+        self.assertEqual(read_desktop(self.pulse), set())
+        del self.capture.proplist["stream.capture.sink"]
+        self.capture.proplist["node.name"] = "screen-share"
+        self.assertEqual(read_desktop(self.pulse), set())
+
+    def test_phoenix_with_classic_discord(self):
+        self.assertEqual(voice_processes([stream()], self.inputs, self.clients), {200, 700})
+        self.assertEqual(voice_processes([], [stream("recStream", process="discord-phoenix")]), {200})
 
 
 class RPCTest(unittest.TestCase):
